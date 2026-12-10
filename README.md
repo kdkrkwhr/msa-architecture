@@ -2,6 +2,20 @@
 
 하나의 Zuul 게이트웨이에서 Spring Boot API와 Python Flask 서비스로 요청을 나누는 예제입니다. Eureka 대시보드에서는 어떤 서비스가 등록됐는지 확인할 수 있습니다. 개발을 마친 프로젝트로, 당시 사용한 Spring Cloud Netflix 구성을 보관합니다.
 
+## 요청 전달과 서비스 등록
+
+```mermaid
+flowchart TD
+    caller["HTTP 클라이언트"] --> gateway["Zuul · 8100"]
+    gateway -->|/api/**| spring["Spring Boot API · 8101"]
+    gateway -->|/craw/**| flask["Flask 서비스 · 8102"]
+    gateway -.-> registry["Eureka 서비스 레지스트리 · 8081"]
+    spring -.-> registry
+    flask -.-> registry
+```
+
+실선은 게이트웨이가 고정 URL로 전달하는 HTTP 요청이고, 점선은 각 서비스의 Eureka 등록입니다.
+
 | 구성 요소 | 기본 포트 | 확인할 내용 |
 | --- | --- | --- |
 | [Eureka 서버](./spring-eureka) | `8081` | `http://localhost:8081/`에서 등록된 서비스 목록 확인 |
